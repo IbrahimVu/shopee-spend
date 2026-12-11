@@ -33,3 +33,10 @@ Chạy `npm ci`, `npm run build:api` để đóng gói API. `TEST_DATABASE_URL` 
 Project chỉ cần Personal Access Token được lưu sẵn trong GitHub Actions để triển khai các lần sau, miễn token còn hạn và quyền vẫn còn hiệu lực. Khi thay token, chỉ cập nhật repository secret `SUPABASE_ACCESS_TOKEN`. Các quyền tối thiểu cho triển khai/chuyển dữ liệu: Project settings (Read only), Database (Read and write), Edge Functions (Read and write), API keys và API key secrets (Read only). Edge function secrets (Read and write) và Logs (Read only) phục vụ bảo trì khi cần.
 
 Extension từ 0.5.0 chấp nhận link Edge Function đầy đủ và chuyển các kết nối của máy chủ cũ sang Supabase, giữ nguyên mã cập nhật theo tài khoản. Khi mở tiện ích, bấm **Lưu và kiểm tra kết nối** một lần để cấp quyền trình duyệt cho tên miền Supabase. Link xem báo cáo vẫn là GitHub Pages.
+
+
+Gói cập nhật chung cho các bản tiện ích cũ: https://ibrahimvu.github.io/shopee-spend/downloads/ShopeeSpend-CapNhat-Chung-v0.5.0.zip
+
+Gói cài mới: https://ibrahimvu.github.io/shopee-spend/downloads/ShopeeSpend-Windows-v0.5.0.zip
+
+Người đã cài tiện ích dùng bộ cập nhật chung, chọn đúng thư mục cũ rồi Reload trong Chrome/Edge. Bộ cập nhật giữ khóa ID hiện tại hoặc trạng thái không có khóa của các bản cũ; không đưa gói cá nhân ghim ID theo đường dẫn Windows vào kho công khai.

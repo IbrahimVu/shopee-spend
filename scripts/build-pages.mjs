@@ -3,7 +3,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const out = path.resolve(process.argv[2] || path.join(root, "pages-dist"));
-// Only public frontend files enter the Pages artifact. Backend/private state stays put.
+// Only public frontend files and distributable extension packages enter Pages.
 const deployment = JSON.parse(
   await readFile(path.join(root, "deployment.json"), "utf8"),
 );
@@ -52,4 +52,8 @@ await writeFile(
   `export const PAGES_MODE = true;\nexport const API_ORIGIN = ${JSON.stringify(api)};\nexport const PUBLIC_SITE_URL = ${JSON.stringify(publicUrl)};\n`,
 );
 await writeFile(path.join(out, ".nojekyll"), "");
+await mkdir(path.join(out, "downloads"), { recursive: true });
+for (const entry of await readdir(path.join(root, "downloads"), { withFileTypes: true }))
+  if (entry.isFile() && /^ShopeeSpend-(?:CapNhat-Chung|Windows)-v\d+\.\d+\.\d+\.zip$/.test(entry.name))
+    await cp(path.join(root, "downloads", entry.name), path.join(out, "downloads", entry.name));
 console.log(`Built public Pages frontend at ${out}; existing API: ${api}`);
