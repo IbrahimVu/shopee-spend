@@ -40,3 +40,6 @@ Gói cập nhật chung cho các bản tiện ích cũ: https://ibrahimvu.github
 Gói cài mới: https://ibrahimvu.github.io/shopee-spend/downloads/ShopeeSpend-Windows-v0.5.0.zip
 
 Người đã cài tiện ích dùng bộ cập nhật chung, chọn đúng thư mục cũ rồi Reload trong Chrome/Edge. Bộ cập nhật giữ khóa ID hiện tại hoặc trạng thái không có khóa của các bản cũ; không đưa gói cá nhân ghim ID theo đường dẫn Windows vào kho công khai.
+
+
+Trang tải công khai, có nút tải và hướng dẫn cập nhật: https://ibrahimvu.github.io/shopee-spend/downloads.html. Link này có ngay trên màn hình đăng nhập; không cần đăng nhập để tải tiện ích.

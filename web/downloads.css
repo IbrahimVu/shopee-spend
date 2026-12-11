@@ -1,0 +1,62 @@
+.downloads-page {
+  max-width: 650px;
+}
+.downloads-page p,
+.downloads-page li,
+.downloads-page a,
+.downloads-page summary {
+  font-size: 1rem;
+}
+.downloads-page h1 {
+  font-size: 2rem;
+}
+.downloads-page h2 {
+  margin-top: 16px;
+  font-size: 1.3rem;
+}
+.downloads-page p {
+  color: #53616a;
+}
+.download-card {
+  margin-top: 28px;
+}
+.download-button {
+  display: block;
+  width: 100%;
+  padding: 17px 14px;
+  line-height: 1.5;
+}
+.download-button small {
+  display: block;
+  font-size: .875rem;
+  font-weight: 400;
+}
+.downloads-page ol {
+  padding-left: 24px;
+  margin-top: 24px;
+}
+.downloads-page li {
+  padding-left: 4px;
+  margin: 12px 0;
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+}
+.downloads-page summary {
+  cursor: pointer;
+  font-weight: 600;
+  padding: 8px 0;
+}
+.downloads-page footer p {
+  font-size: .875rem;
+}
+.downloads-page .button:focus-visible,
+.downloads-page a:focus-visible,
+.downloads-page summary:focus-visible {
+  outline: 3px solid #963611;
+  outline-offset: 4px;
+}
+@media (max-width: 500px) {
+  .downloads-page h1 {
+    font-size: 1.65rem;
+  }
+}
