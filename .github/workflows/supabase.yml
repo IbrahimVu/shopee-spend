@@ -1,6 +1,15 @@
-name: Prepare Supabase backend
+name: Deploy Supabase backend
 on:
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "server/**"
+      - "supabase/**"
+      - "scripts/build-api.mjs"
+      - "scripts/supabase-manage.mjs"
+      - "package.json"
+      - "package-lock.json"
 permissions:
   contents: read
 concurrency:
