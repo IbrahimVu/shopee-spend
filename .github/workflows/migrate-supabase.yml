@@ -1,0 +1,29 @@
+name: Transfer and verify existing Shopee Spend data
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: supabase-backend
+  cancel-in-progress: false
+jobs:
+  migrate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          ref: main
+          persist-credentials: false
+      - uses: actions/setup-node@v7.2.0
+        with:
+          node-version: "24"
+      - name: Transfer private snapshots and verify preserved data and permissions
+        run: node scripts/migrate-supabase.mjs
+        env:
+          SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
+      - uses: actions/upload-artifact@v7.0.2
+        with:
+          name: supabase-migration-summary
+          path: migration-summary.json
+          retention-days: 7

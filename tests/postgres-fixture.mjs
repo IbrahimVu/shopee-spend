@@ -14,10 +14,13 @@ export async function testApi({
       "TEST_DATABASE_URL must name an isolated local Postgres server",
     );
   const root = postgres(dsn, { max: 1, types: PG_TYPES });
-  for (const name of ["anon", "authenticated", "service_role"])
-    await root.unsafe(
-      `DO $$ BEGIN CREATE ROLE ${name} ${name === "service_role" ? "BYPASSRLS" : ""}; EXCEPTION WHEN duplicate_object THEN NULL; END $$`,
-    );
+  await root.begin(async (client) => {
+    await client.unsafe("SELECT pg_advisory_xact_lock(782394121)");
+    for (const name of ["anon", "authenticated", "service_role"])
+      await client.unsafe(
+        `DO $$ BEGIN CREATE ROLE ${name} ${name === "service_role" ? "BYPASSRLS" : ""}; EXCEPTION WHEN duplicate_object THEN NULL; END $$`,
+      );
+  });
   const name = "shopee_test_" + randomUUID().replaceAll("-", "");
   await root.unsafe("CREATE DATABASE " + name);
   const url = new URL(dsn);
