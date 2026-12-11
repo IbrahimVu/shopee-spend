@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Quản trị · Shopee Spend Gia đình</title>
+    <link rel="stylesheet" href="auth.css" />
+    <link rel="stylesheet" href="admin.css" />
+  <meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://shopee-spend-family-d561.angel-of-lif-3584.chatgpt.site; base-uri 'self'; object-src 'none'; form-action 'self'"></head>
+  <body>
+    <main class="admin-shell">
+      <header class="admin-header">
+        <div>
+          <div class="brand">
+            <span>S</span>Shopee Spend <small>Gia đình</small>
+          </div>
+          <h1>Quản trị gia đình</h1>
+          <p>Tài khoản Shopee, quyền xem và các nguồn thanh toán.</p>
+        </div>
+        <div class="row">
+          <a class="button secondary" href="report.html">Xem báo cáo</a
+          ><button id="logout" class="secondary">Đăng xuất</button>
+        </div>
+      </header>
+      <nav class="admin-nav" aria-label="Mục quản trị">
+        <a href="#accounts-section">Tài khoản Shopee</a
+        ><a href="#users-section">Người dùng</a
+        ><a href="#instruments-section">Thẻ / nguồn tiền</a
+        ><a href="#keys-section">Mã cập nhật</a>
+      </nav>
+      <div id="message" class="message" role="status" hidden></div>
+      <section class="card" id="accounts-section">
+        <div class="section-title">
+          <div>
+            <h2>Tài khoản Shopee</h2>
+            <p>
+              Quét nhiều tài khoản bằng tiện ích. Mỗi tài khoản có bản dữ liệu
+              riêng.
+            </p>
+          </div>
+          <button id="refresh" class="secondary">Làm mới</button>
+        </div>
+        <div id="accounts-list" class="admin-list"></div>
+        <details class="small-details">
+          <summary>Thêm trước một tài khoản theo mã Shopee</summary>
+          <form id="account-form" class="form-grid">
+            <label
+              >Mã tài khoản<input
+                id="account-id"
+                inputmode="numeric"
+                pattern="[0-9]+"
+                required
+                maxlength="30" /></label
+            ><label
+              >Tên gợi nhớ<input
+                id="account-label"
+                required
+                maxlength="80"
+                placeholder="Ví dụ: Shopee Mẹ" /></label
+            ><button type="submit">Thêm tài khoản</button>
+          </form>
+        </details>
+      </section>
+      <section class="card" id="users-section">
+        <h2>Người dùng và phân quyền</h2>
+        <p>
+          <strong>Thành viên</strong> chỉ xem các tài khoản được giao.
+          <strong>Xem gia đình</strong> xem tất cả tài khoản đang hoạt động,
+          không có quyền quản trị.
+        </p>
+        <div class="admin-columns">
+          <form id="user-form">
+            <h3 id="user-form-title">Thêm người dùng</h3>
+            <label
+              >Tên đăng nhập<input
+                id="user-login"
+                required
+                maxlength="48"
+                pattern="[A-Za-z0-9_][A-Za-z0-9_.-]{1,47}"
+                autocomplete="off"
+                placeholder="Không dấu, ví dụ: me" /></label
+            ><label
+              >Tên hiển thị<input
+                id="user-name"
+                required
+                maxlength="80"
+                placeholder="Mẹ" /></label
+            ><label
+              >Mật khẩu<input
+                id="user-password"
+                type="password"
+                minlength="8"
+                maxlength="256"
+                autocomplete="new-password"
+                required /></label
+            ><label
+              >Quyền xem<select id="user-role">
+                <option value="member">Thành viên — tài khoản được giao</option>
+                <option value="family">Xem gia đình — tất cả tài khoản</option>
+              </select></label
+            >
+            <fieldset id="user-scope">
+              <legend>Tài khoản Shopee được xem</legend>
+              <div id="user-accounts" class="pick-list"></div>
+            </fieldset>
+            <div class="row form-buttons">
+              <button id="save-user" type="submit">Tạo người dùng</button
+              ><button id="cancel-user" type="button" class="secondary" hidden>
+                Hủy chỉnh sửa
+              </button>
+            </div>
+          </form>
+          <div id="users-list" class="admin-list"></div>
+        </div>
+      </section>
+      <section class="card" id="instruments-section">
+        <h2>Thẻ và nguồn thanh toán</h2>
+        <p>
+          Tạo nhãn như “Thẻ ABC”, “Thẻ XYZ”. Trong báo cáo, quản trị chọn các
+          đơn rồi gán nhãn. Một nguồn có thể được dùng ở nhiều tài khoản Shopee
+          khi đúng là cùng nguồn tiền.
+        </p>
+        <form id="instrument-form" class="form-grid">
+          <label>Hình thức<select id="instrument-method"></select></label
+          ><label
+            >Tên thẻ / nguồn<input
+              id="instrument-name"
+              maxlength="100"
+              required
+              placeholder="Ví dụ: Thẻ ABC"
+          /></label>
+          <div class="row form-buttons">
+            <button id="save-instrument" type="submit">Tạo nguồn</button
+            ><button
+              id="cancel-instrument"
+              type="button"
+              class="secondary"
+              hidden
+            >
+              Hủy
+            </button>
+          </div>
+        </form>
+        <p class="hint">
+          Dùng tên gợi nhớ; không nhập số thẻ đầy đủ hoặc CVV. Nhãn có thể gán
+          theo lô từ danh sách đơn.
+        </p>
+        <div id="instruments-list" class="admin-list"></div>
+      </section>
+      <section class="card" id="keys-section">
+        <h2>Mã cập nhật cho tiện ích</h2>
+        <p>
+          Mã giới hạn chỉ ghi các tài khoản đã chọn. Mã máy quét quản trị có thể
+          thêm và cập nhật nhiều tài khoản; giữ mã này riêng.
+        </p>
+        <label for="upload-origin">Link kết nối trong tiện ích</label>
+        <div class="row">
+          <input id="upload-origin" readonly /><button
+            id="copy-upload-origin"
+            class="secondary"
+            type="button"
+          >
+            Sao chép link
+          </button>
+        </div>
+        <p class="hint">
+          Dùng link này cùng mã cập nhật trong tiện ích. Nếu đã lưu kết nối từ
+          trước, tiếp tục sử dụng kết nối đó. Link xem cho gia đình ở mục bên
+          dưới.
+        </p>
+        <form id="key-form">
+          <label
+            >Tên máy / mã<input
+              id="key-label"
+              required
+              maxlength="80"
+              placeholder="Ví dụ: Máy Windows của Mẹ" /></label
+          ><label class="check-line"
+            ><input id="key-all" type="checkbox" />Cho phép mọi tài khoản và
+            đăng ký tài khoản mới — chỉ cho máy quét quản trị</label
+          >
+          <fieldset id="key-scope">
+            <legend>Tài khoản được cập nhật</legend>
+            <div id="key-accounts" class="pick-list"></div>
+          </fieldset>
+          <button id="new-key" type="submit">Tạo mã cập nhật</button>
+        </form>
+        <div id="key-result" hidden>
+          <p>
+            <strong>Mã chỉ hiển thị một lần.</strong> Sao chép vào tiện ích.
+            Việc tạo mã mới không tự thu hồi các mã khác.
+          </p>
+          <div class="row">
+            <input
+              id="upload-key"
+              type="password"
+              readonly
+              aria-label="Mã cập nhật mới"
+            /><button id="show-key" type="button" class="secondary">Hiện</button
+            ><button id="copy-key" type="button" class="secondary">
+              Sao chép mã
+            </button>
+          </div>
+        </div>
+        <div id="keys-list" class="admin-list"></div>
+      </section>
+      <section class="card">
+        <h2>Link xem cho gia đình</h2>
+        <div id="family-url" class="code"></div>
+        <button id="copy-url" class="secondary spaced">Sao chép link</button>
+        <p>
+          Chia sẻ link cùng tên đăng nhập và mật khẩu của từng người. Chỉ người
+          có quyền mới tải được dữ liệu.
+        </p>
+        <div id="legacy-section" hidden>
+          <h3>Mật khẩu xem chung cũ</h3>
+          <p id="legacy-status"></p>
+          <button id="disable-legacy" class="secondary">
+            Tắt đăng nhập bằng mật khẩu chung cũ
+          </button>
+        </div>
+      </section>
+      <footer>
+        Đăng nhập quản trị bằng tên <strong>admin</strong> và mật khẩu quản trị
+        hiện có. Quyền được kiểm tra ở máy chủ cho cả số tổng, chi tiết và xuất
+        dữ liệu.
+      </footer>
+    </main>
+    <script type="module" src="manage.js"></script>
+  </body>
+</html>

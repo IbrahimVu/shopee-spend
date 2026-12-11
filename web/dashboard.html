@@ -1,0 +1,350 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Shopee Spend · Báo cáo gia đình</title>
+    <link rel="stylesheet" href="/dashboard.css" />
+    <link rel="stylesheet" href="/website.css" />
+    <link rel="stylesheet" href="mobile.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="/"
+        ><span class="brand-mark" aria-hidden="true">S</span
+        ><span
+          >Shopee<span class="brand-light">Spend</span
+          ><small>BÁO CÁO GIA ĐÌNH</small></span
+        ></a
+      >
+      <div class="top-actions">
+        <span class="local-badge">Báo cáo riêng của gia đình</span
+        ><a id="manage" class="button ghost" href="/manage" hidden>Quản trị</a
+        ><button id="help" class="button ghost">Hướng dẫn</button
+        ><button id="logout" class="button secondary">Đăng xuất</button>
+      </div>
+    </header>
+    <main class="shell">
+      <div class="page-heading">
+        <div>
+          <p class="eyebrow">CHI TIÊU SHOPEE GIA ĐÌNH</p>
+          <h1>Tổng quan chi tiêu</h1>
+          <p class="muted">
+            Theo dõi số tiền đã trả, theo thời gian và hình thức thanh toán.
+          </p>
+        </div>
+        <span class="timezone">Giờ Việt Nam · VND</span>
+      </div>
+      <section class="sync-card" aria-label="Dữ liệu chung">
+        <div class="sync-summary">
+          <div>
+            <strong id="sync-title">Đang tải dữ liệu…</strong>
+            <p id="sync-meta" class="muted">
+              Bản được cập nhật từ tiện ích Windows.
+            </p>
+          </div>
+        </div>
+        <button id="refresh-data" class="button secondary">
+          Tải dữ liệu mới
+        </button>
+      </section>
+      <div id="message" role="status" aria-live="polite" hidden></div>
+      <div class="workspace">
+        <aside
+          id="report-filters"
+          class="filters panel"
+          aria-label="Bộ lọc báo cáo"
+        >
+          <div class="section-heading">
+            <h2>Bộ lọc</h2>
+            <button id="reset" class="text-button">Đặt lại</button>
+          </div>
+          <fieldset>
+            <legend>Tài khoản Shopee</legend>
+            <p id="account-scope-note" class="field-hint"></p>
+            <div class="selection-actions">
+              <button id="accounts-all" class="text-button">Chọn tất cả</button
+              ><button id="accounts-none" class="text-button subtle">
+                Bỏ chọn tất cả
+              </button>
+            </div>
+            <div id="account-filters" class="account-filters"></div>
+          </fieldset>
+          <div class="filter-divider"></div>
+          <fieldset>
+            <legend>Mốc thời gian</legend>
+            <div class="segmented">
+              <label
+                ><input
+                  type="radio"
+                  name="basis"
+                  value="createdAt"
+                  checked
+                /><span>Ngày đặt đơn</span></label
+              ><label
+                ><input type="radio" name="basis" value="paidAt" /><span
+                  >Ngày thanh toán</span
+                ></label
+              >
+            </div>
+          </fieldset>
+          <div class="range-label">Khoảng thời gian</div>
+          <div class="presets">
+            <button data-range="all" class="chip">Tất cả</button
+            ><button data-range="month" class="chip">Tháng này</button
+            ><button data-range="lastmonth" class="chip">Tháng trước</button
+            ><button data-range="30" class="chip">30 ngày qua</button>
+          </div>
+          <div class="date-fields">
+            <label for="from"
+              >Từ ngày<input id="from" type="date" max="2099-12-31" /></label
+            ><label for="to"
+              >Đến ngày<input id="to" type="date" max="2099-12-31"
+            /></label>
+          </div>
+          <p class="field-hint">Bao gồm cả ngày bắt đầu và kết thúc.</p>
+          <div class="filter-divider"></div>
+          <fieldset>
+            <legend>Hình thức thanh toán</legend>
+            <p class="field-hint">Có thể chọn nhiều hình thức cùng lúc.</p>
+            <div class="selection-actions">
+              <button id="select-all" class="text-button">Chọn tất cả</button
+              ><span>·</span
+              ><button id="select-none" class="text-button subtle">
+                Bỏ chọn tất cả
+              </button>
+            </div>
+            <div id="method-filters" class="method-filters"></div>
+          </fieldset>
+          <div class="filter-divider"></div>
+          <label class="field-label" for="instrument-filter"
+            >Thẻ / nguồn thanh toán</label
+          ><select id="instrument-filter">
+            <option value="">Tất cả thẻ / nguồn</option>
+          </select>
+          <div class="filter-divider"></div>
+          <label class="field-label" for="status">Trạng thái đơn</label
+          ><select id="status">
+            <option value="all">Tất cả trạng thái</option>
+            <option value="completed">Hoàn thành</option>
+            <option value="shipping">Đang vận chuyển</option>
+            <option value="pending">Chờ thanh toán</option>
+            <option value="cancelled">Đã hủy</option>
+            <option value="returned">Trả hàng / hoàn tiền</option>
+            <option value="other">Chưa rõ trạng thái</option>
+          </select>
+          <p class="filter-note">
+            Chọn hình thức tại đây. Mở từng nhóm trong báo cáo để xem chi tiết
+            thẻ / nguồn.
+          </p>
+        </aside>
+        <div class="report">
+          <div class="report-topline">
+            <span id="selection-label">7 hình thức được chọn</span
+            ><span id="range-label">Tất cả thời gian</span>
+          </div>
+          <section class="stats" aria-label="Tổng số theo bộ lọc">
+            <div class="stat-card stat-primary">
+              <span class="stat-label">Tổng tiền đã trả</span
+              ><strong id="total-paid">—</strong
+              ><small id="paid-note">Chờ dữ liệu đồng bộ</small>
+            </div>
+            <div class="stat-card">
+              <span class="stat-label">Đơn trong bộ lọc</span
+              ><strong id="total-orders">—</strong
+              ><small id="order-note">Không cộng trùng mã đơn</small>
+            </div>
+            <div class="stat-card">
+              <span class="stat-label">Hoàn tiền xác nhận</span
+              ><strong id="total-refund">—</strong
+              ><small id="refund-note">Chỉ tính khoản hoàn có dữ liệu</small>
+            </div>
+          </section>
+          <section
+            id="quality"
+            class="quality"
+            aria-label="Mức đầy đủ của dữ liệu"
+            hidden
+          ></section>
+          <section class="panel methods-panel">
+            <div class="panel-heading">
+              <div>
+                <h2>Phân tích thanh toán</h2>
+                <p class="muted">
+                  Tổng theo hình thức · mở sâu tới từng thẻ / nguồn
+                </p>
+              </div>
+              <span id="group-count" class="pill">0 hình thức có đơn</span>
+            </div>
+            <div id="method-summary"></div>
+            <p class="field-hint">
+              Chưa có thông tin phân biệt thẻ sẽ được xếp riêng. Quản trị có thể
+              chọn đơn và gán nhãn nguồn; không suy ra thẻ từ một tên phương
+              thức chung.
+            </p>
+          </section>
+          <section class="panel orders-panel">
+            <div class="panel-heading orders-heading">
+              <div>
+                <h2>
+                  Chi tiết đơn hàng
+                  <span id="table-count" class="count-pill">0</span>
+                </h2>
+                <p class="muted">Đối chiếu từng khoản thanh toán</p>
+              </div>
+              <button id="export-csv" class="button secondary" disabled>
+                Xuất CSV (Excel)
+              </button>
+            </div>
+            <div class="table-toolbar">
+              <label class="search-field"
+                ><span aria-hidden="true">⌕</span
+                ><input
+                  id="search"
+                  type="search"
+                  placeholder="Tìm mã đơn, shop hoặc sản phẩm…"
+                  aria-label="Tìm mã đơn, shop hoặc sản phẩm"
+              /></label>
+              <label class="order-sort-control" for="order-sort"
+                ><span>Sắp xếp</span>
+                <select
+                  id="order-sort"
+                  aria-controls="orders-body mobile-orders"
+                >
+                  <option value="date-desc">Ngày gần nhất</option>
+                  <option value="date-asc">Ngày xa nhất</option>
+                  <option value="amount-desc">Đơn hàng giá trị lớn → bé</option>
+                  <option value="amount-asc">Đơn hàng giá trị bé → lớn</option>
+                </select>
+              </label>
+            </div>
+            <div id="empty-state" class="empty-state">
+              <div class="empty-icon" aria-hidden="true">▤</div>
+              <h3 id="empty-title">Bắt đầu từ lịch sử mua hàng của bạn</h3>
+              <p id="empty-description">
+                Mở Shopee, đăng nhập rồi đồng bộ để xem báo cáo.
+              </p>
+            </div>
+            <div id="classification-tools" class="classification-tools" hidden>
+              <span id="selected-orders-label">0 đơn được chọn</span
+              ><button id="select-page" class="button secondary">
+                Chọn đơn trên trang</button
+              ><button id="clear-selected" class="button secondary">
+                Bỏ chọn</button
+              ><button id="assign-payment" class="button primary" disabled>
+                Gán thẻ / nguồn
+              </button>
+            </div>
+            <div id="mobile-orders" class="mobile-orders" hidden></div>
+            <div id="table-wrap" class="table-wrap" hidden>
+              <table>
+                <thead>
+                  <tr>
+                    <th scope="col">Tài khoản Shopee</th>
+                    <th scope="col">Đơn hàng / Shop</th>
+                    <th scope="col">Thanh toán</th>
+                    <th scope="col">Ngày đặt</th>
+                    <th scope="col">Ngày thanh toán</th>
+                    <th scope="col" class="numeric">Đã trả</th>
+                    <th scope="col" class="numeric">Hoàn xác nhận</th>
+                    <th scope="col">Trạng thái</th>
+                  </tr>
+                </thead>
+                <tbody id="orders-body"></tbody>
+              </table>
+            </div>
+            <div id="pagination" class="pagination" hidden>
+              <span id="page-label" class="muted"></span>
+              <div>
+                <button
+                  id="previous-page"
+                  class="button small"
+                  aria-label="Trang trước"
+                >
+                  ←</button
+                ><button
+                  id="next-page"
+                  class="button small"
+                  aria-label="Trang sau"
+                >
+                  →
+                </button>
+              </div>
+            </div>
+          </section>
+          <details id="missing-dates" class="panel missing-dates" hidden>
+            <summary id="missing-title"></summary>
+            <p class="muted">
+              Các đơn dưới đây thiếu loại ngày đang chọn nên không nằm trong
+              tổng tiền phía trên. Danh sách này vẫn áp dụng phương thức, trạng
+              thái và từ khóa, nhưng không áp dụng khoảng ngày.
+            </p>
+            <ul id="missing-list"></ul>
+            <button id="export-missing" class="text-button">
+              Xuất toàn bộ đơn thiếu ngày
+            </button>
+          </details>
+          <p class="report-footnote">
+            Tiền hoàn là khoản đã xác nhận của các đơn được lọc đến lần đồng bộ
+            gần nhất, không phải dòng tiền hoàn phát sinh trong kỳ. Không tự suy
+            ra tiền hoàn từ trạng thái hủy đơn.
+          </p>
+        </div>
+      </div>
+      <footer>
+        <span>Shopee Spend · Gia đình</span
+        ><span class="muted"
+          >Dữ liệu dùng chung, chỉ tải sau khi đăng nhập.</span
+        >
+      </footer>
+    </main>
+    <dialog id="help-dialog">
+      <div class="dialog-heading">
+        <h2>Báo cáo gia đình</h2>
+        <button id="close-help" class="button icon-button" aria-label="Đóng">
+          ×
+        </button>
+      </div>
+      <p>
+        Chọn ngày đặt hoặc ngày thanh toán, khoảng ngày và một hoặc nhiều
+        checkbox phương thức để xem tổng tương ứng.
+      </p>
+      <p>
+        Website hiển thị bản gần nhất được cập nhật từ tiện ích. Để thay dữ
+        liệu, chủ trang đồng bộ Shopee trên Windows rồi bấm Cập nhật lên website
+        trong tiện ích.
+      </p>
+      <p>
+        Tiền đã trả chưa trừ tiền hoàn. Đơn thiếu loại ngày đang chọn nằm trong
+        danh sách riêng. Chỉ khoản hoàn có dữ liệu xác nhận mới được ghi nhận.
+      </p>
+      <p>
+        CSV mở được bằng Excel, chọn UTF-8 và dấu phân cách chấm phẩy nếu cần
+        nhập thủ công.
+      </p>
+    </dialog>
+    <dialog id="assign-dialog">
+      <div class="dialog-heading">
+        <h2>Gán thẻ / nguồn</h2>
+        <button id="close-assign" class="button secondary">Đóng</button>
+      </div>
+      <p id="assign-description" class="muted"></p>
+      <form id="assign-form">
+        <label class="field-label" for="assign-source">Nguồn đã có</label
+        ><select id="assign-source">
+          <option value="">
+            Bỏ nhãn thủ công, dùng thông tin Shopee
+          </option></select
+        ><label class="field-label" for="assign-new">Hoặc tạo nguồn mới</label
+        ><input id="assign-new" maxlength="100" placeholder="Ví dụ: Thẻ ABC" />
+        <p class="field-hint">
+          Chỉ nhập tên gợi nhớ, không nhập số thẻ đầy đủ hoặc CVV.
+        </p>
+        <button id="save-assignment" class="button primary" type="submit">
+          Lưu phân loại
+        </button>
+      </form>
+    </dialog>
+    <script type="module" src="dashboard.js"></script>
+  </body>
+</html>

@@ -1,0 +1,663 @@
+/* Readable labels on family phones and laptop screens. */
+:root {
+  font-size: 16px;
+}
+.workspace {
+  grid-template-columns: 300px minmax(0, 1fr);
+}
+.brand {
+  font-size: 23px;
+}
+.brand small {
+  font-size: 12px;
+}
+.eyebrow,
+.timezone,
+.local-badge,
+.button,
+.text-button,
+legend,
+.field-label,
+.range-label,
+.segmented span,
+.chip,
+.date-fields label,
+.field-hint,
+.selection-actions .text-button,
+.method-option .method-name,
+.method-count,
+#status,
+.filter-note,
+.report-topline,
+.stat-label,
+.stat-card small,
+.pill,
+.method-summary-row,
+.method-summary-row .count,
+.count-pill,
+.search-field input,
+.table-toolbar > span,
+.method-cell,
+.date-cell,
+.status-tag,
+.order-subtitle,
+.report-footnote,
+footer,
+.footer-actions button,
+p.muted {
+  font-size: 14px;
+}
+.muted {
+  color: #6e7c85;
+}
+.method-summary-row {
+  grid-template-columns: 205px 65px minmax(20px, 1fr) 145px;
+}
+table {
+  font-size: 14px;
+}
+.button.ghost {
+  text-decoration: none;
+}
+.sync-meta {
+  line-height: 1.7;
+}
+.method-option {
+  padding: 10px 6px;
+}
+.method-option input {
+  width: 17px;
+  height: 17px;
+}
+.method-count {
+  min-width: 24px;
+}
+.stat-card strong {
+  font-size: 29px;
+}
+.filters {
+  padding: 23px 20px;
+}
+.stats {
+  grid-template-columns: 1.3fr 1fr 1.1fr;
+}
+.date-fields input[type="date"] {
+  font-size: 16px;
+  height: 42px;
+}
+.segmented span {
+  font-size: 12px;
+}
+.chip {
+  font-size: 12px;
+}
+.quality,
+.pagination,
+.empty-state p,
+.summary-empty,
+.missing-dates {
+  font-size: 14px;
+}
+.table-wrap {
+  overflow: auto;
+}
+table {
+  min-width: 1160px;
+}
+.method-cell {
+  max-width: 220px;
+  white-space: normal;
+}
+.date-cell {
+  font-size: 13px;
+}
+.status-tag {
+  font-size: 12px;
+}
+.order-subtitle {
+  font-size: 12px;
+}
+.report {
+  min-width: 0;
+}
+@media (max-width: 1200px) {
+  .workspace {
+    grid-template-columns: 280px minmax(0, 1fr);
+  }
+  .method-summary-row {
+    grid-template-columns: 195px 50px minmax(10px, 1fr) 130px;
+  }
+  .stats {
+    grid-template-columns: 1fr 1fr;
+  }
+  .stat-primary {
+    grid-column: 1/-1;
+  }
+  .stat-card strong {
+    font-size: 28px;
+  }
+  .segmented span {
+    font-size: 11px;
+  }
+}
+@media (max-width: 1050px) {
+  .workspace {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .filters {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 16px 24px;
+  }
+  .filters > .section-heading,
+  .filters > .filter-divider,
+  .filters > .filter-note {
+    grid-column: 1/-1;
+  }
+  .filters fieldset:has(#method-filters) {
+    grid-column: 1/-1;
+  }
+  .method-filters {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px 12px;
+  }
+  .date-fields {
+    grid-column: 1/-1;
+    flex-direction: row;
+  }
+  .date-fields label {
+    flex: 1;
+  }
+  .filter-divider {
+    margin: 0;
+  }
+  .top-actions {
+    gap: 8px;
+  }
+  .top-actions .local-badge {
+    display: none;
+  }
+  .report-topline {
+    margin-top: 3px;
+  }
+  .segmented {
+    margin-bottom: 0;
+  }
+  .method-summary-row {
+    grid-template-columns: 220px 65px minmax(20px, 1fr) 145px;
+  }
+}
+@media (max-width: 650px) {
+  .topbar {
+    height: auto;
+    min-height: 78px;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding: 15px;
+  }
+  .brand {
+    font-size: 21px;
+  }
+  .brand small {
+    font-size: 10px;
+  }
+  .top-actions {
+    margin-left: auto;
+  }
+  .button {
+    font-size: 13px;
+    padding: 9px 11px;
+  }
+  .filters {
+    display: block;
+  }
+  .filters fieldset,
+  .date-fields,
+  .presets,
+  .filters > .filter-divider {
+    margin: 18px 0;
+  }
+  .method-filters {
+    grid-template-columns: 1fr 1fr;
+    gap: 4px 12px;
+  }
+  .method-option .method-name,
+  .method-count {
+    font-size: 12px;
+  }
+  .method-summary-row {
+    grid-template-columns: minmax(0, 1fr) 48px 125px;
+    font-size: 13px;
+    gap: 7px;
+  }
+  .bar-track {
+    display: none;
+  }
+  .stats {
+    grid-template-columns: 1fr 1fr;
+  }
+  .stat-card {
+    padding: 20px 15px;
+  }
+  .stat-card strong {
+    font-size: 25px;
+  }
+  .stat-label {
+    font-size: 13px;
+  }
+  .stat-primary strong {
+    font-size: 31px;
+  }
+  .panel-heading .pill {
+    display: none;
+  }
+  .report-topline {
+    font-size: 12px;
+  }
+  .range-label {
+    display: block;
+  }
+  .segmented span {
+    font-size: 13px;
+  }
+  .field-hint {
+    font-size: 12px;
+  }
+  .orders-heading {
+    flex-wrap: wrap;
+  }
+  .report-footnote {
+    font-size: 12px;
+  }
+  .method-summary-row .count {
+    font-size: 12px;
+  }
+}
+
+.account-filters {
+  max-height: 285px;
+  overflow: auto;
+}
+.account-option input {
+  width: 18px;
+  height: 18px;
+}
+.account-option-label {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  gap: 5px;
+}
+.account-option-label strong {
+  font-size: 14px;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+.account-option-label small {
+  font-size: 12px;
+  color: #87929a;
+}
+.mobile-tools,
+.mobile-orders {
+  display: none;
+}
+.classification-tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+  align-items: center;
+  padding: 12px 22px;
+  border-top: 1px solid #e9edf1;
+  background: #fff9f5;
+}
+.classification-tools span {
+  font-size: 13px;
+  color: #94735b;
+  margin-right: auto;
+}
+.order-select {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  cursor: pointer;
+}
+.order-select input {
+  width: 19px;
+  height: 19px;
+  accent-color: #e9613d;
+}
+.account-cell strong {
+  font-size: 13px;
+  display: block;
+  max-width: 160px;
+  overflow-wrap: anywhere;
+}
+.payment-group .method-summary-row {
+  margin: 0;
+}
+.payment-expand-hint {
+  font-size: 13px;
+}
+.instrument-label strong,
+.instrument-amount {
+  font-size: 14px;
+}
+.instrument-line small {
+  font-size: 12px;
+}
+.instrument-line {
+  min-height: 64px;
+}
+.filter-dialog {
+  width: min(540px, calc(100vw - 24px));
+  max-height: calc(100dvh - 24px);
+  padding: 22px;
+}
+.filter-dialog .filters {
+  display: block;
+  border: 0;
+  padding: 12px 0;
+  width: 100%;
+}
+.filter-dialog .filters > .section-heading {
+  justify-content: flex-end;
+  margin: 0;
+}
+.filter-dialog .filters > .section-heading h2 {
+  display: none;
+}
+.filter-dialog .filters > .filter-divider {
+  margin: 22px 0;
+}
+.filter-dialog .method-filters {
+  display: flex;
+}
+.filter-dialog .method-option {
+  min-height: 46px;
+}
+.filter-dialog .date-fields {
+  display: flex;
+  flex-direction: row;
+}
+.filter-dialog legend,
+.filter-dialog .field-label,
+.filter-dialog .method-name {
+  font-size: 14px;
+}
+.filter-dialog .field-hint {
+  font-size: 12px;
+}
+.filter-dialog .segmented span {
+  font-size: 13px;
+  padding: 12px 8px;
+}
+.filter-dialog .dialog-heading {
+  position: sticky;
+  top: -22px;
+  background: white;
+  padding: 12px 0;
+  z-index: 3;
+}
+.filter-dialog #apply-filters {
+  position: sticky;
+  bottom: 0;
+  width: 100%;
+  min-height: 48px;
+  margin-top: 16px;
+  box-shadow: 0 -6px 16px #fff;
+}
+body:has(dialog[open]) {
+  overflow: hidden;
+}
+.filter-dialog .account-filters {
+  max-height: 240px;
+}
+.filter-dialog .presets button {
+  min-height: 38px;
+}
+.filter-dialog input,
+.filter-dialog select,
+#assign-dialog input,
+#assign-dialog select {
+  font-size: 16px;
+}
+#assign-form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+#assign-dialog {
+  width: min(550px, calc(100vw - 24px));
+}
+#assign-dialog input {
+  padding: 12px;
+  border: 1px solid #dce2e8;
+  border-radius: 8px;
+}
+#assign-dialog button {
+  min-height: 44px;
+}
+.button,
+button {
+  touch-action: manipulation;
+}
+select {
+  appearance: none;
+  padding-right: 32px;
+  background-image:
+    linear-gradient(45deg, transparent 50%, #7a8790 50%),
+    linear-gradient(135deg, #7a8790 50%, transparent 50%);
+  background-position:
+    calc(100% - 16px) 50%,
+    calc(100% - 11px) 50%;
+  background-size: 5px 5px;
+  background-repeat: no-repeat;
+}
+.payment-group summary:focus-visible {
+  outline: 2px solid #e9613d;
+  outline-offset: 3px;
+}
+.order-card {
+  padding: 17px;
+  border: 1px solid #e1e7ec;
+  border-radius: 13px;
+  background: #fff;
+  min-width: 0;
+}
+.order-card-heading {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  align-items: start;
+}
+.order-card-heading strong {
+  display: block;
+  font-size: 14px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+.order-card-heading small {
+  display: block;
+  font-size: 12px;
+  color: #89949b;
+  line-height: 1.5;
+  margin-top: 3px;
+}
+.order-card-main {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 15px;
+}
+.order-card-main .order-link {
+  font-size: 13px;
+  max-width: 160px;
+}
+.card-amount {
+  font-size: 23px;
+  letter-spacing: -0.4px;
+  color: #cb532f;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.card-product {
+  font-size: 13px;
+  color: #8a959e;
+  margin: 9px 0;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  line-height: 1.6;
+}
+.card-payment {
+  background: #f7f9fb;
+  border-radius: 8px;
+  padding: 11px 12px;
+  line-height: 1.7;
+}
+.card-payment strong {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+}
+.card-payment span {
+  display: block;
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+.card-dates {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  font-size: 12px;
+  color: #87949c;
+  margin-top: 13px;
+}
+.order-card > .order-select {
+  font-size: 13px;
+  width: 100%;
+  border-top: 1px solid #edf0f3;
+  margin-top: 13px;
+  padding-top: 9px;
+}
+.mobile-tools {
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 0 15px;
+}
+.mobile-tools span {
+  font-size: 12px;
+  color: #7c8993;
+}
+.mobile-tools button {
+  min-height: 44px;
+}
+.classification-tools button {
+  min-height: 40px;
+}
+.empty-state p {
+  max-width: 470px;
+  margin: auto;
+}
+@media (max-width: 900px) {
+  .workspace {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .mobile-tools {
+    display: flex;
+    position: sticky;
+    top: 0;
+    z-index: 4;
+    background: #f7f8fa;
+  }
+  .mobile-orders:not([hidden]) {
+    display: grid;
+    gap: 12px;
+    padding: 0 13px 15px;
+  }
+  .table-wrap {
+    display: none !important;
+  }
+  .orders-panel {
+    background: #f7f9fb;
+  }
+  .orders-heading,
+  .table-toolbar,
+  .pagination {
+    background: white;
+  }
+  .orders-heading {
+    border-radius: 14px 14px 0 0;
+  }
+  .mobile-orders {
+    border-top: 1px solid #edf0f4;
+    padding-top: 14px !important;
+  }
+  .filter-dialog {
+    position: fixed;
+    inset: auto 0 0;
+    margin: 0;
+    max-width: none;
+    width: 100%;
+    max-height: 92dvh;
+    border-radius: 20px 20px 0 0;
+    border-bottom: 0;
+  }
+  .filter-dialog .dialog-heading {
+    top: -22px;
+  }
+  .filter-dialog .account-filters {
+    max-height: 240px;
+  }
+  .filter-dialog .method-option .method-name {
+    font-size: 14px;
+  }
+  .filter-dialog .method-count {
+    font-size: 13px;
+  }
+  .stats {
+    margin-top: 0;
+  }
+  .report-topline {
+    margin-top: 0;
+  }
+  .classification-tools {
+    padding: 12px;
+    gap: 7px;
+  }
+  .classification-tools span {
+    flex-basis: 100%;
+    margin-bottom: 3px;
+  }
+  .classification-tools button {
+    flex: 1;
+    font-size: 12px;
+  }
+  .orders-heading .button {
+    min-height: 44px;
+  }
+  .date-fields input[type="date"] {
+    min-width: 0;
+  }
+  .account-filters .method-option {
+    padding: 12px 7px;
+  }
+  .instrument-label strong,
+  .instrument-amount {
+    font-size: 14px;
+  }
+  .instrument-line {
+    gap: 12px;
+  }
+  .instrument-label {
+    flex: 1;
+  }
+  .instrument-amount {
+    max-width: 45%;
+  }
+}

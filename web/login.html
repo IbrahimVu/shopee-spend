@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Đăng nhập · Shopee Spend Gia đình</title>
+    <link rel="stylesheet" href="/auth.css" />
+  </head>
+  <body>
+    <main>
+      <div class="brand">
+        <span>S</span>Shopee Spend <small>Gia đình</small>
+      </div>
+      <h1>Chi tiêu trong tầm mắt.</h1>
+      <p>
+        Đăng nhập để xem các tài khoản Shopee được cấp quyền. Không cần tài
+        khoản ChatGPT.
+      </p>
+      <form id="login-form">
+        <label for="username">Tên đăng nhập</label
+        ><input
+          id="username"
+          autocomplete="username"
+          required
+          maxlength="48"
+          placeholder="Tên do quản trị cấp"
+        /><label for="password">Mật khẩu</label
+        ><input
+          id="password"
+          type="password"
+          autocomplete="current-password"
+          required
+          maxlength="256"
+        /><button id="submit" type="submit">Đăng nhập</button>
+      </form>
+      <div id="message" class="message" role="status" hidden></div>
+      <footer>
+        <p>
+          Quản trị dùng tên <strong>admin</strong> và mật khẩu quản trị hiện có.
+          Với mật khẩu xem chung cũ, dùng tên <strong>giadinh-cu</strong>.
+        </p>
+        Link chỉ mở màn hình đăng nhập. Dữ liệu mua hàng được tải sau khi xác
+        thực mật khẩu.
+      </footer>
+    </main>
+    <script type="module" src="/login.js"></script>
+  </body>
+</html>

@@ -1,0 +1,245 @@
+.admin-shell {
+  max-width: 1160px;
+  width: 100%;
+  background: #fff;
+  padding: 28px;
+  border: 1px solid #e5eaf0;
+  border-radius: 20px;
+}
+.admin-header,
+.section-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+.admin-header h1 {
+  margin-bottom: 6px;
+}
+.admin-nav {
+  display: flex;
+  gap: 10px;
+  overflow: auto;
+  padding: 12px 0;
+  margin: 14px 0;
+  position: sticky;
+  top: 0;
+  background: #fff;
+  z-index: 2;
+  border-bottom: 1px solid #e6ebf0;
+}
+.admin-nav a {
+  white-space: nowrap;
+  padding: 10px 14px;
+  border-radius: 7px;
+  background: #f4f6f9;
+  text-decoration: none;
+  color: #5d6c78;
+  font-size: 14px;
+}
+.admin-columns {
+  display: grid;
+  grid-template-columns: minmax(260px, 0.85fr) minmax(0, 1.2fr);
+  gap: 28px;
+}
+.admin-list {
+  display: grid;
+  gap: 12px;
+  margin-top: 18px;
+}
+.admin-item {
+  padding: 16px;
+  border: 1px solid #e2e8ed;
+  background: #fafbfd;
+  border-radius: 12px;
+  min-width: 0;
+}
+.admin-item h3 {
+  margin: 0 0 6px;
+  font-size: 16px;
+}
+.admin-item p {
+  margin: 6px 0;
+  font-size: 14px;
+}
+.admin-item input[type="text"] {
+  font-size: 15px;
+}
+.admin-item .row {
+  margin-top: 12px;
+}
+.admin-item .row > * {
+  flex: 0 1 auto;
+}
+.admin-item small {
+  display: block;
+  color: #7b8792;
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+.form-grid {
+  display: grid;
+  grid-template-columns: minmax(160px, 1fr) minmax(200px, 1.2fr) auto;
+  gap: 16px;
+  align-items: end;
+}
+.form-grid label {
+  margin-top: 14px;
+}
+.form-buttons {
+  margin-top: 18px;
+}
+.pick-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 7px;
+  max-height: 250px;
+  overflow: auto;
+}
+.pick-list label,
+.check-line {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  font-size: 14px;
+  font-weight: 400;
+  margin: 0;
+  padding: 11px 8px;
+  min-height: 44px;
+  cursor: pointer;
+}
+.pick-list input,
+.check-line input {
+  width: 18px;
+  height: 18px;
+  flex: 0 0 18px;
+  accent-color: #e9613d;
+  padding: 0;
+}
+.pick-list small {
+  font-size: 12px;
+  color: #87919a;
+  margin-left: auto;
+}
+.pick-list label:has(input:checked) {
+  background: #fff4ee;
+  border-radius: 7px;
+}
+fieldset {
+  border: 1px solid #e5eaf0;
+  border-radius: 10px;
+  padding: 12px;
+  margin: 18px 0 0;
+  min-width: 0;
+}
+legend {
+  font-size: 14px;
+  padding: 0 5px;
+  color: #657580;
+}
+.small-details {
+  margin-top: 22px;
+}
+.small-details summary {
+  cursor: pointer;
+  color: #c75a37;
+  font-size: 14px;
+}
+.muted {
+  color: #83909c;
+}
+.scope-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 10px;
+}
+.scope-tags span {
+  padding: 5px 8px;
+  background: #eff3f7;
+  border-radius: 6px;
+  font-size: 12px;
+  color: #607080;
+}
+.card {
+  scroll-margin-top: 85px;
+}
+button,
+.button {
+  min-height: 44px;
+}
+.danger-link {
+  color: #b65443;
+  background: #fff0eb;
+}
+.danger-link:hover {
+  background: #fbe2da;
+}
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible {
+  outline: 2px solid #dc6542;
+  outline-offset: 3px;
+}
+.admin-item .label-input {
+  margin: 10px 0;
+  width: 100%;
+}
+.check-line {
+  margin-top: 16px;
+}
+h3 {
+  font-size: 17px;
+}
+@media (max-width: 780px) {
+  body {
+    padding: 12px;
+  }
+  .admin-shell {
+    padding: 22px 16px;
+  }
+  .admin-columns {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+  .form-grid {
+    grid-template-columns: 1fr;
+  }
+  .pick-list {
+    grid-template-columns: 1fr;
+  }
+  .admin-header h1 {
+    font-size: 25px;
+  }
+  .admin-header .row {
+    width: 100%;
+  }
+  .admin-header .row > * {
+    flex: 1;
+  }
+  .admin-nav {
+    margin: 0 -4px;
+    padding: 12px 4px;
+    gap: 6px;
+  }
+  .admin-nav a {
+    font-size: 13px;
+    padding: 10px;
+  }
+  .card {
+    margin-top: 24px;
+    padding-top: 24px;
+  }
+  .admin-item {
+    padding: 14px;
+  }
+  .admin-item .row > button {
+    flex: 1;
+  }
+  .admin-item .row .check-line {
+    margin: 0;
+    flex: 1 1 100%;
+  }
+}
