@@ -53,7 +53,7 @@ export function apiFetch(path, options = {}) {
     const s = session();
     if (s) headers.set("Authorization", "Bearer " + s.token);
   }
-  return fetch(new URL(path, API_ORIGIN || location.origin), {
+  return fetch((API_ORIGIN || location.origin).replace(/\/$/, "") + path, {
     ...options,
     headers,
     credentials: PAGES_MODE ? "omit" : "same-origin",

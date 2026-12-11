@@ -4,13 +4,25 @@ import { fileURLToPath } from "node:url";
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const out = path.resolve(process.argv[2] || path.join(root, "pages-dist"));
 // Only public frontend files enter the Pages artifact. Backend/private state stays put.
-const api = "https://shopee-spend-family-d561.angel-of-lif-3584.chatgpt.site";
-const publicUrl = "https://ibrahimvu.github.io/shopee-spend/";
+const deployment = JSON.parse(
+  await readFile(path.join(root, "deployment.json"), "utf8"),
+);
+const api = deployment.apiBase,
+  publicUrl = deployment.siteUrl;
+const endpoint = new URL(api);
+if (
+  endpoint.protocol !== "https:" ||
+  endpoint.username ||
+  endpoint.password ||
+  endpoint.search ||
+  endpoint.hash
+)
+  throw new Error("Invalid public API base");
 if (out === root || !path.basename(out).match(/^(?:pages-dist|docs)$/))
   throw new Error("Unsafe Pages output directory");
 await rm(out, { recursive: true, force: true });
 await mkdir(path.join(out, "core"), { recursive: true });
-const csp = `default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' ${api}; base-uri 'self'; object-src 'none'; form-action 'self'`;
+const csp = `default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' ${endpoint.origin}; base-uri 'self'; object-src 'none'; form-action 'self'`;
 for (const name of await readdir(path.join(root, "web"))) {
   if (name.startsWith("setup.") || !/\.(?:html|js|css)$/.test(name)) continue;
   let text = await readFile(path.join(root, "web", name), "utf8");

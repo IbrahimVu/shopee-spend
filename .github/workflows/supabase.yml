@@ -1,0 +1,62 @@
+name: Prepare Supabase backend
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: supabase-backend
+  cancel-in-progress: false
+jobs:
+  prepare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    services:
+      postgres:
+        image: postgres:17-alpine
+        env:
+          POSTGRES_PASSWORD: local-shopee-test-only
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          ref: main
+          persist-credentials: false
+      - uses: actions/setup-node@v7.2.0
+        with:
+          node-version: "24"
+      - name: Check deployment authorization is configured
+        run: node -e 'if (!process.env.SUPABASE_ACCESS_TOKEN) { console.error("Add the SUPABASE_ACCESS_TOKEN repository Actions secret before running this workflow."); process.exit(1); }'
+        env:
+          SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
+      - run: npm ci
+      - name: Verify account permissions and report behavior on PostgreSQL
+        run: npm run test:api
+        env:
+          TEST_DATABASE_URL: postgres://postgres:local-shopee-test-only@127.0.0.1:5432/postgres
+      - run: npm run build:api
+      - name: Create private database schema
+        run: node scripts/supabase-manage.mjs prepare
+        env:
+          SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
+      - uses: supabase/setup-cli@v3.2.0
+        with:
+          version: v2.stable
+      - name: Deploy authenticated application API
+        run: supabase functions deploy shopee-api --project-ref rnuuisskshsvbhjmkael --no-verify-jwt --use-api
+        env:
+          SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
+      - name: Verify endpoint and write migration plan
+        run: node scripts/supabase-manage.mjs plan
+        env:
+          SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
+      - uses: actions/upload-artifact@v7.0.2
+        with:
+          name: supabase-migration-plan
+          path: migration-plan.json
+          retention-days: 1

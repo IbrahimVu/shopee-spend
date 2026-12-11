@@ -1,0 +1,4 @@
+project_id = "shopee-spend"
+[functions.shopee-api]
+verify_jwt = false
+entrypoint = "./functions/shopee-api/dist/index.ts"

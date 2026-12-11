@@ -2,3 +2,10 @@ node_modules/
 pages-dist/
 *.log
 .env*
+
+supabase/.temp/
+supabase/functions/shopee-api/dist/
+migration-data/
+*.private.json
+migration-plan.json
+migration-summary.json

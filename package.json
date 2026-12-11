@@ -1,9 +1,15 @@
 {
   "name": "shopee-spend-pages",
-  "version": "0.5.0",
+  "version": "0.6.0",
   "private": true,
   "type": "module",
   "scripts": {
-    "build": "node scripts/build-pages.mjs docs"
+    "build": "node scripts/build-pages.mjs docs",
+    "build:api": "node scripts/build-api.mjs",
+    "test:api": "node --test tests/*.test.mjs"
+  },
+  "devDependencies": {
+    "postgres": "3.4.7",
+    "esbuild": "^0.28.2"
   }
 }
